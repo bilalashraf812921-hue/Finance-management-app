@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>My Wallet — Personal Finance Manager</title>
+<meta name="description" content="Offline-first personal finance manager: accounts, budgets, savings, loans, and more — no internet required." />
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#B11226" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="My Wallet" />
+
+<!-- Fonts (app still works offline without these — falls back to system sans-serif) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app-root">
+  <div style="display:flex;align-items:center;justify-content:center;height:100vh;">
+    <div class="spinner" style="border-top-color:#B11226;border-color:rgba(177,18,38,0.2);width:32px;height:32px;"></div>
+  </div>
+</div>
+
+<!-- Optional vendor libraries for XLSX / PDF / JPEG export only.
+     Cached by the service worker after first load, so exports keep working
+     offline afterwards. Every other feature (all screens, CSV, JSON backup)
+     works fully offline even without these ever loading. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+
+<script src="app.js" defer></script>
+<script src="sw.js"></script>
+</body>
+</html>
